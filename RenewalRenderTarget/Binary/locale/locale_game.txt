@@ -1,0 +1,3 @@
+TOOLTIP_RENDER_TARGET	|Eemoji/key_shift|e - |Eemoji/key_lclick|e - Open Preview
+RENDER_MOVE_TEXT	Move - |Eemoji/key_right_new|e
+RENDER_WHEEL_TEXT	Zoom - |Eemoji/key_wheel|e
