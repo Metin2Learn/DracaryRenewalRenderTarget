@@ -1,0 +1,78 @@
+UserInterface/CRenderTarget.h:
+search:
+	void ChangeHair(DWORD dwVnum);
+	
+add below:
+	void ChangeEffect();
+	
+
+UserInterface/CPythonRenderTargetModule.cpp:
+search:
+PyObject* renderTargetChangeHair(PyObject* poSelf, PyObject* poArgs)
+{...}
+
+add below:
+PyObject* renderTargetChangeEffect(PyObject* poSelf, PyObject* poArgs)
+{
+	BYTE index = 0;
+	if (!PyTuple_GetByte(poArgs, 0, &index))
+		return Py_BadArgument();
+
+	CRenderTargetManager::Instance().GetRenderTarget(index)->ChangeEffect();
+
+	return Py_BuildNone();
+}	
+
+
+search:
+		{ "ChangeHair", renderTargetChangeHair, METH_VARARGS },
+
+add below:
+		{ "ChangeEffect", renderTargetChangeEffect, METH_VARARGS },
+		
+		
+UserInterface/InstanceBase.cpp:
+search:
+DWORD CInstanceBase::GetWeapon()
+{
+	return GetPart(CRaceData::PART_WEAPON);
+}
+
+add below:
+void CInstanceBase::SetEffect() {
+	GetGraphicThingInstanceRef().RenderAllAttachingEffect();
+	Refresh(CRaceMotionData::NAME_WAIT, true);
+}		
+
+
+UserInterface/InstanceBase.h:
+search:
+		void					SetStateFlags(DWORD dwStateFlags);
+		
+add below:
+		void					SetEffect();
+		
+		
+
+EterLib/CRenderTarget.cpp:
+search:
+void CRenderTarget::ChangeHair(DWORD vnum)
+{...}
+add below:
+void CRenderTarget::ChangeEffect()
+{
+	if (!m_visible || !m_pModel)
+		return;
+
+	m_pModel->GetGraphicThingInstanceRef().RenderAllAttachingEffect(); 
+	m_pModel->Refresh(CRaceMotionData::NAME_WAIT, true);
+}		
+
+
+
+root/UiToolTip.py
+search:
+renderTarget.SelectModel(RENDER_TARGET_INDEX, model)
+
+add below:
+renderTarget.SetEffect()

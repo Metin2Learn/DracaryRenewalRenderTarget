@@ -76,7 +76,6 @@ class ComboBoxImage(Window):
 		self.isListOpened = 0
 		self.event = 0
 		self.enable = 0
-		self.imagebox = 0
 		self.width = 0
 		self.height = 0
 		self.x = 0
